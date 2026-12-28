@@ -36,7 +36,7 @@ Installer: [wget -qO /root/nm-quick.sh https://raw.githubusercontent.com/gravitl
 (Above works, whereas link in their Docs doesn't].  
 I used this script to completion and it worked! But this will start Caddy and get new certs for the subdomain you entered.  
 In my case, as I use the base domain for other things, I didn't like the idea of different certs.  
-So this write up is how I use Netmaker, with Nginx actiing as the front to my single multi-domain cert.  
+So this write up is how I use Netmaker, with Nginx acting as the front to my single multi-domain cert.  
 Perhaps the script could be aborted at about line 796, and the user proceding manually guided byt the remainer of the script.
 
 ## Netmaker UI
