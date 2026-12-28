@@ -23,7 +23,7 @@ Note. It is preferred to have UPPERCASE chain names (INPUT etc) as this is what 
 
 ## ACME.SH
 I used acme.sh for years and been happy with it. [https://zerossl.com/p/acme-sh].  
-Since Netmaker suggests domains like, https://dashboard.netmaker.example.com  
+Since Netmaker suggests domains like, [https://dashboard.netmaker.example.com].  
 Be sure to issue certificates additionally including the wildcard for the dual labelled subdomain [eg. -d '*.netmaker.example.com'].  
 
 ## NetMaker install
@@ -39,19 +39,19 @@ In my case, as I use the base domain for other things, I didn't like the idea of
 So this write up is how I use Netmaker, with Nginx actiing as the front to my single multi-domain cert.  
 Perhaps the script could be aborted at about line 796, and the user proceding manually guided byt the remainer of the script.
 
-# Netmaker UI
+## Netmaker UI
 Sadly this is not fully open-source. The github repository has not been updated in 3 years.  
 So one is forced to use the Docker image, which means one might as well use Docker for everything.  
 
-# Caddyfile
-/root/netmaker/Caddyfile inside the VM
+## Caddyfile
+/root/netmaker/Caddyfile inside the VM.  
 Eventually I decided on modifying the Caddyfile to downrgrade all domains to http, stopping Caddy from requesting any, and using custom ports to export to Incus host.  
 I chose a unique port for each subdomain so I could play with thing being on/off.  
 I downgraded MQ to 1883 as this is the default non-encrypted port.  
 I've yet to understand [default-gateway.{$NM_DOMAIN}]. ToDo!  
 Remember to expose the ports you configure in docker-compose.yml to the Ports section of Caddy.  
 
-# Docker Compose
+## Docker Compose
 /root/netmaker/docker-compose.yml inside the VM.  
 I changed to [restart: unless-stopped].  
 See other changes from https to http.  
