@@ -20,6 +20,8 @@ If nftables or none is installed, Netclient is happy with nftables.
 Note.Tailscale has iptables as a dependancy, so it using both Netclient and Tailscale on same server, keep with iptables.  
 (As yet, I've not tested both on same server. DNS confusion?).  
 Note. It is preferred to have UPPERCASE chain names (INPUT etc) as this is what Netclient is expecting.  
+WARNING: if you run [systemctl restart nftables] this will flush the Incus and Netclient rules too.  
+It is important to restart these as well, or reboot.  
 
 ## ACME.SH
 I have used acme.sh for years and been happy with it. [https://zerossl.com/p/acme-sh].  
@@ -59,6 +61,10 @@ See other changes from https to http.
 ## Netclient
 The NetMaker installer will install the client too, so the Incus VM will appear in your Network.  
 
+## Incus iptables
+iptables is installed by default in the Incus VM. Both Incus and Netclient rules will be added.  
+I have made no modifications.  
+For reference, [incus-iptables-defaults.txt] has been added.  
 
 
 Dec 26
